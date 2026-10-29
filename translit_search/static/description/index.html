@@ -10,12 +10,12 @@
     <p style="font-size:22px;margin:0 0 16px;color:#ffffff;">Type it any way &mdash; Odoo finds it anyway.</p>
     <p style="font-size:16px;max-width:720px;margin:0 auto 24px;color:#f3e8f0;">
       &laquo;jidkiy&raquo; finds &laquo;&#x436;&#x438;&#x434;&#x43A;&#x438;&#x439;&raquo;, &laquo;xleb&raquo; finds &laquo;&#x445;&#x43B;&#x435;&#x431;&raquo;, &laquo;&#x49B;&#x43E;&#x437;&#x43E;&#x43D;&raquo; finds &laquo;qozon&raquo;.
-      Every search in Odoo matches Russian and Uzbek words written in Cyrillic or in Latin &mdash;
+      Type on an English keyboard, find Russian names &mdash; and the other way round. Every search in Odoo matches words written in Cyrillic or in Latin &mdash;
       in any field of any model, with no setup.
     </p>
     <div>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 19</span>
-      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Russian &amp; Uzbek</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">EN &#x21C4; RU keyboard</span>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">All models</span>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Point of Sale</span>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Indexed</span>
@@ -44,7 +44,7 @@
           <li>Type in whichever layout is active &mdash; the record is found</li>
           <li>Cyrillic and Latin records show up together in one result list</li>
           <li>Tolerant spellings: &#x436; = j = zh, &#x445; = h = x = kh, &#x446; = ts = c</li>
-          <li>Uzbek letters and apostrophes: &#x49B; = q, &#x493; = g', &#x45E; = o', &#x4B3; = h</li>
+          <li>Extended Cyrillic and apostrophes: &#x49B; = q, &#x493; = g', &#x45E; = o', &#x4B3; = h</li>
         </ul>
       </div>
     </div>
@@ -97,9 +97,9 @@
   <p style="margin:0 0 12px;color:#4b5563;">&laquo;jamshid&raquo; in the Customers search bar finds &laquo;Jamshid Kholmatov LLC&raquo; and &laquo;&#x416;&#x430;&#x43C;&#x448;&#x438;&#x434; &#x425;&#x43E;&#x43B;&#x43C;&#x430;&#x442;&#x43E;&#x432;&raquo;.</p>
   <img class="img-fluid" src="screenshot_1_search_bar.png" alt="Latin search finding Cyrillic customers" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
 
-  <h3 style="font-size:20px;margin:0 0 6px;">Uzbek letters</h3>
+  <h3 style="font-size:20px;margin:0 0 6px;">Extended Cyrillic letters</h3>
   <p style="margin:0 0 12px;color:#4b5563;">&laquo;qozon&raquo; finds &laquo;Qozon 10l&raquo; and &laquo;&#x49A;&#x43E;&#x437;&#x43E;&#x43D; 6&#x43B;&raquo;.</p>
-  <img class="img-fluid" src="screenshot_2_products.png" alt="Uzbek Latin search finding Cyrillic products" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+  <img class="img-fluid" src="screenshot_2_products.png" alt="Latin search finding Cyrillic products" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
 
   <h3 style="font-size:20px;margin:0 0 6px;">Drop-down fields</h3>
   <p style="margin:0 0 12px;color:#4b5563;">&laquo;&#x442;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442;&raquo; typed in a many2one field suggests &laquo;Tashkent Trade House&raquo; and &laquo;&#x41E;&#x41E;&#x41E; &#x422;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442; &#x421;&#x430;&#x432;&#x434;&#x43E;&raquo;, with the match highlighted in both.</p>
@@ -130,7 +130,7 @@
       <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">Server side</td><td style="padding:10px;">Every case-insensitive search (<code>ilike</code>, <code>=ilike</code>, <code>not ilike</code>) through the PostgreSQL function <code>translit_fold</code></td></tr>
       <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Browser side</td><td style="padding:10px;">Web client, Point of Sale and website searches through the same fold</td></tr>
       <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">Unchanged</td><td style="padding:10px;">Case-sensitive <code>like</code> and exact searches</td></tr>
-      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Languages</td><td style="padding:10px;">English, Russian, Uzbek</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Languages</td><td style="padding:10px;">English, Russian</td></tr>
       <tr><td style="padding:10px;font-weight:600;">License</td><td style="padding:10px;">OPL-1</td></tr>
     </table>
   </div>

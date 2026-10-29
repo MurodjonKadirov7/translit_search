@@ -11,7 +11,7 @@ Cyrillic/Latin Search
 Every case-insensitive text search (``ilike``: the search bar, many2one
 drop-downs, filters, product lines on sales and purchase orders...) matches
 Cyrillic and Latin spellings of the same word, in any text field of any
-model. Russian and Uzbek Cyrillic are folded to one canonical Latin form on
+model. Cyrillic is folded to one canonical Latin form on
 both sides of the comparison, with a tolerant mapping (ж = j = zh,
 х = h = x = kh, и = ы = й = i = y, ц = ts = c, ў = o', ғ = g', қ = q,
 ҳ = h ...), so "jidkiy", "zhidkiy" and "жидкий" are the same search.
