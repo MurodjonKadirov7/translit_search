@@ -1,0 +1,31 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* translit_search
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20260815\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 11:00+0000\n"
+"PO-Revision-Date: 2026-10-29 11:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: translit_search
+#: model:ir.model,name:translit_search.model_translit_fold
+msgid "Cyrillic/Latin search fold"
+msgstr ""
+
+#. module: translit_search
+#: model:ir.model.fields,field_description:translit_search.field_translit_fold__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: translit_search
+#: model:ir.model.fields,field_description:translit_search.field_translit_fold__id
+msgid "ID"
+msgstr ""

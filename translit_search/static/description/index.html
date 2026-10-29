@@ -1,0 +1,143 @@
+<!-- Cyrillic/Latin Search &mdash; static/description/index.html
+     apps.odoo.com strips <style> blocks, may filter inline CSS and reads this
+     file as Latin-1: layout uses Bootstrap classes, colours only whitelisted
+     properties, and every non-ASCII character is an HTML entity. -->
+<section class="container" style="font-family:Roboto,'Segoe UI',Arial,sans-serif;color:#1f2937;max-width:1100px;margin:0 auto;">
+
+  <!-- HERO -->
+  <div class="text-center" style="padding:48px 16px 32px;background-color:#714B67;background-image:linear-gradient(135deg,#714B67 0%,#8f6a86 100%);border-radius:14px;color:#ffffff;">
+    <h1 style="font-size:40px;font-weight:700;margin:0 0 8px;color:#ffffff;">Cyrillic / Latin Search</h1>
+    <p style="font-size:22px;margin:0 0 16px;color:#ffffff;">Type it any way &mdash; Odoo finds it anyway.</p>
+    <p style="font-size:16px;max-width:720px;margin:0 auto 24px;color:#f3e8f0;">
+      &laquo;jidkiy&raquo; finds &laquo;&#x436;&#x438;&#x434;&#x43A;&#x438;&#x439;&raquo;, &laquo;xleb&raquo; finds &laquo;&#x445;&#x43B;&#x435;&#x431;&raquo;, &laquo;&#x49B;&#x43E;&#x437;&#x43E;&#x43D;&raquo; finds &laquo;qozon&raquo;.
+      Every search in Odoo matches Russian and Uzbek words written in Cyrillic or in Latin &mdash;
+      in any field of any model, with no setup.
+    </p>
+    <div>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 19</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Russian &amp; Uzbek</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">All models</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Point of Sale</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Indexed</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Zero setup</span>
+    </div>
+  </div>
+
+  <!-- PROBLEM / SOLUTION -->
+  <h2 class="text-center" style="font-size:28px;margin:48px 0 24px;color:#714B67;">One word, two alphabets</h2>
+  <div class="row">
+    <div class="col-md-6" style="margin-bottom:20px;">
+      <div class="h-100" style="background-color:#fdf2f2;border:1px solid #f5c2c2;border-radius:12px;padding:24px;">
+        <h3 style="margin:0 0 12px;color:#b42318;font-size:18px;">Without this module</h3>
+        <ul style="margin:0;padding-left:20px;line-height:1.8;">
+          <li>A product saved as &laquo;&#x416;&#x438;&#x434;&#x43A;&#x43E;&#x435; &#x43C;&#x44B;&#x43B;&#x43E;&raquo; is invisible to someone typing &laquo;jidkoe&raquo;</li>
+          <li>Customers are entered twice &mdash; once in each script</li>
+          <li>Cashiers switch keyboard layouts in the middle of a sale</li>
+          <li>&laquo;x&raquo;, &laquo;h&raquo; and &laquo;kh&raquo; or &laquo;j&raquo; and &laquo;zh&raquo;: one spelling, one result</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6" style="margin-bottom:20px;">
+      <div class="h-100" style="background-color:#f0fdf4;border:1px solid #b7e4c7;border-radius:12px;padding:24px;">
+        <h3 style="margin:0 0 12px;color:#067647;font-size:18px;">With Cyrillic / Latin Search</h3>
+        <ul style="margin:0;padding-left:20px;line-height:1.8;">
+          <li>Type in whichever layout is active &mdash; the record is found</li>
+          <li>Cyrillic and Latin records show up together in one result list</li>
+          <li>Tolerant spellings: &#x436; = j = zh, &#x445; = h = x = kh, &#x446; = ts = c</li>
+          <li>Uzbek letters and apostrophes: &#x49B; = q, &#x493; = g', &#x45E; = o', &#x4B3; = h</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHERE -->
+  <h2 class="text-center" style="font-size:28px;margin:28px 0 8px;color:#714B67;">Works wherever you type a search</h2>
+  <p class="text-center" style="max-width:720px;margin:0 auto 24px;font-size:16px;color:#4b5563;">
+    Hooked into Odoo itself, both on the server and in the browser &mdash; not added screen by screen.
+  </p>
+  <div class="row">
+    <div class="col-md-6 col-lg-4" style="margin-bottom:16px;"><div class="h-100" style="background-color:#f9fafb;border-radius:10px;padding:16px;"><b>&#x1F50D; Search bar &amp; filters</b><br/><span style="color:#4b5563;">List, kanban and every other view, on any text field.</span></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:16px;"><div class="h-100" style="background-color:#f9fafb;border-radius:10px;padding:16px;"><b>&#x1F53D; Drop-down fields</b><br/><span style="color:#4b5563;">Customer, product, company... in every form and order line.</span></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:16px;"><div class="h-100" style="background-color:#f9fafb;border-radius:10px;padding:16px;"><b>&#x1F6D2; Point of Sale</b><br/><span style="color:#4b5563;">Product and customer search at the till.</span></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:16px;"><div class="h-100" style="background-color:#f9fafb;border-radius:10px;padding:16px;"><b>&#x2328;&#xFE0F; Command palette</b><br/><span style="color:#4b5563;">Menus, apps and settings search.</span></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:16px;"><div class="h-100" style="background-color:#f9fafb;border-radius:10px;padding:16px;"><b>&#x1F310; Translated fields</b><br/><span style="color:#4b5563;">Product names stored in several languages are searched in each.</span></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:16px;"><div class="h-100" style="background-color:#f9fafb;border-radius:10px;padding:16px;"><b>&#x1F4AC; Discuss &amp; website</b><br/><span style="color:#4b5563;">Client-side lookups use the same matching.</span></div></div>
+  </div>
+
+  <!-- HOW -->
+  <h2 class="text-center" style="font-size:28px;margin:28px 0 24px;color:#714B67;">Fast and safe by design</h2>
+  <div class="row">
+    <div class="col-md-4" style="margin-bottom:20px;">
+      <div class="h-100 text-center" style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;">
+        <div style="font-size:32px;">&#x26A1;</div>
+        <h4 style="margin:8px 0;font-size:17px;">Indexed</h4>
+        <p style="margin:0;color:#4b5563;">Trigram indexes are rebuilt with the fold on install, so large product and partner lists stay fast.</p>
+      </div>
+    </div>
+    <div class="col-md-4" style="margin-bottom:20px;">
+      <div class="h-100 text-center" style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;">
+        <div style="font-size:32px;">&#x1F9E9;</div>
+        <h4 style="margin:8px 0;font-size:17px;">Nothing to configure</h4>
+        <p style="margin:0;color:#4b5563;">No settings, no per-model code, no data migration. Your records are never rewritten.</p>
+      </div>
+    </div>
+    <div class="col-md-4" style="margin-bottom:20px;">
+      <div class="h-100 text-center" style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;">
+        <div style="font-size:32px;">&#x21A9;&#xFE0F;</div>
+        <h4 style="margin:8px 0;font-size:17px;">Clean uninstall</h4>
+        <p style="margin:0;color:#4b5563;">Uninstalling removes the database function and Odoo goes back to its usual search.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <h2 class="text-center" style="font-size:28px;margin:28px 0 24px;color:#714B67;">See it in action</h2>
+
+  <h3 style="font-size:20px;margin:0 0 6px;">Latin search, Cyrillic records</h3>
+  <p style="margin:0 0 12px;color:#4b5563;">&laquo;jamshid&raquo; in the Customers search bar finds &laquo;Jamshid Kholmatov LLC&raquo; and &laquo;&#x416;&#x430;&#x43C;&#x448;&#x438;&#x434; &#x425;&#x43E;&#x43B;&#x43C;&#x430;&#x442;&#x43E;&#x432;&raquo;.</p>
+  <img class="img-fluid" src="screenshot_1_search_bar.png" alt="Latin search finding Cyrillic customers" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+
+  <h3 style="font-size:20px;margin:0 0 6px;">Uzbek letters</h3>
+  <p style="margin:0 0 12px;color:#4b5563;">&laquo;qozon&raquo; finds &laquo;Qozon 10l&raquo; and &laquo;&#x49A;&#x43E;&#x437;&#x43E;&#x43D; 6&#x43B;&raquo;.</p>
+  <img class="img-fluid" src="screenshot_2_products.png" alt="Uzbek Latin search finding Cyrillic products" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+
+  <h3 style="font-size:20px;margin:0 0 6px;">Drop-down fields</h3>
+  <p style="margin:0 0 12px;color:#4b5563;">&laquo;&#x442;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442;&raquo; typed in a many2one field suggests &laquo;Tashkent Trade House&raquo; and &laquo;&#x41E;&#x41E;&#x41E; &#x422;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442; &#x421;&#x430;&#x432;&#x434;&#x43E;&raquo;, with the match highlighted in both.</p>
+  <img class="img-fluid" src="screenshot_3_dropdown.png" alt="Cyrillic input in a drop-down field finding Latin and Cyrillic companies" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+
+  <!-- MAPPING -->
+  <h2 class="text-center" style="font-size:28px;margin:16px 0 24px;color:#714B67;">Spellings treated as the same</h2>
+  <div class="table-responsive">
+    <table class="table" style="width:100%;border-collapse:collapse;font-size:15px;">
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;width:30%;">&#x436;</td><td style="padding:10px;">j, zh</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">&#x445;, &#x4B3;</td><td style="padding:10px;">h, x, kh</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">&#x438;, &#x44B;, &#x439;</td><td style="padding:10px;">i, y</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">&#x446;</td><td style="padding:10px;">ts, c</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">&#x448;, &#x449; / &#x447;</td><td style="padding:10px;">sh, sch, shch / ch</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">&#x49B;, &#x43A;</td><td style="padding:10px;">q, k</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">&#x493; / &#x45E;</td><td style="padding:10px;">g', g / o', o</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">&#x451;, &#x44F;, &#x44E;, &#x435;</td><td style="padding:10px;">yo, ya, yu, e / ye</td></tr>
+      <tr style="background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">&#x44A;, &#x44C;, apostrophes</td><td style="padding:10px;">ignored</td></tr>
+    </table>
+  </div>
+
+  <!-- TECH SPEC -->
+  <h2 class="text-center" style="font-size:28px;margin:32px 0 24px;color:#714B67;">Technical specification</h2>
+  <div class="table-responsive">
+    <table class="table" style="width:100%;border-collapse:collapse;font-size:15px;">
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;width:30%;">Odoo version</td><td style="padding:10px;">19.0 (Community &amp; Enterprise)</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Depends</td><td style="padding:10px;">base, web</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">Server side</td><td style="padding:10px;">Every case-insensitive search (<code>ilike</code>, <code>=ilike</code>, <code>not ilike</code>) through the PostgreSQL function <code>translit_fold</code></td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Browser side</td><td style="padding:10px;">Web client, Point of Sale and website searches through the same fold</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">Unchanged</td><td style="padding:10px;">Case-sensitive <code>like</code> and exact searches</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Languages</td><td style="padding:10px;">English, Russian, Uzbek</td></tr>
+      <tr><td style="padding:10px;font-weight:600;">License</td><td style="padding:10px;">OPL-1</td></tr>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="text-center" style="margin:40px 0 16px;color:#6b7280;font-size:14px;">
+    <b style="color:#714B67;">Cyrillic / Latin Search</b> &middot; by <a href="https://todoo.uz" style="color:#714B67;">todoo.uz</a> &middot;
+    Support: <a href="mailto:info@todoo.uz" style="color:#714B67;">info@todoo.uz</a>
+  </div>
+</section>
