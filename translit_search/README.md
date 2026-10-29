@@ -1,4 +1,4 @@
-# Cyrillic/Latin Search
+# Cyrillic Latin Search | Transliteration
 
 Odoo 19. Depends on `base` and `web` only.
 

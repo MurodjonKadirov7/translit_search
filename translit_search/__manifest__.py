@@ -1,13 +1,13 @@
 # Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
 {
-    'name': 'Cyrillic/Latin Search',
+    'name': 'Cyrillic Latin Search | Transliteration',
     'version': '19.0.1.0.0',
     'category': 'Extra Tools',
-    'summary': 'Every search matches Cyrillic and Latin spellings alike: '
-               '"jidkiy" finds "жидкий", "xleb" finds "хлеб"',
+    'summary': 'Russian keyboard layout search: type in Latin, find Cyrillic '
+               'records and vice versa (translit): "xleb" finds "хлеб"',
     'description': """
-Cyrillic/Latin Search
-=====================
+Cyrillic Latin Search | Transliteration
+=======================================
 Every case-insensitive text search (``ilike``: the search bar, many2one
 drop-downs, filters, product lines on sales and purchase orders...) matches
 Cyrillic and Latin spellings of the same word, in any text field of any
