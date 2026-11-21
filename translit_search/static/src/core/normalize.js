@@ -1,5 +1,13 @@
 /** @odoo-module alias=@web/core/l10n/utils/normalize default=false */
 
+/*
+ * License: this file contains code copied from Odoo (web/static/src/core/l10n/utils/normalize.js),
+ * Copyright (c) Odoo S.A., licensed under the GNU LGPL v3
+ * (https://www.gnu.org/licenses/lgpl-3.0.html). The copied parts stay under
+ * the LGPL v3; the transliteration code added by todoo.uz is licensed under
+ * OPL-1 like the rest of this module.
+ */
+
 /**
  * Drop-in replacement of web/static/src/core/l10n/utils/normalize.js (swapped
  * in by the "replace" asset directives of the manifest), so every client-side
