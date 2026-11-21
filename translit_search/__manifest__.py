@@ -1,7 +1,7 @@
 # Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
 {
     'name': 'Cyrillic Latin Search | Transliteration',
-    'version': '19.0.1.0.0',
+    'version': '18.0.1.0.0',
     'category': 'Extra Tools',
     'summary': 'Russian keyboard layout search: type in Latin, find Cyrillic '
                'records and vice versa (translit): "xleb" finds "хлеб"',
@@ -32,32 +32,33 @@ rebuilt on install so indexed searches stay fast.
     'depends': ['base', 'web'],
     'data': [],
     # Client-side searches (command palette, POS products/customers, settings,
-    # Discuss, website...) all go through web's `normalize`: it is swapped for
-    # a folding one in every bundle that ships web/static/src/core.
+    # Discuss...) all go through web's `unaccent` (18.0:
+    # web/static/src/core/utils/strings.js): the file is swapped for a folding
+    # one in every bundle that ships web/static/src/core.
     'assets': {
         'web._assets_core': [
-            ('replace', 'web/static/src/core/l10n/utils/normalize.js',
-             'translit_search/static/src/core/normalize.js'),
+            ('replace', 'web/static/src/core/utils/strings.js',
+             'translit_search/static/src/core/strings.js'),
         ],
         'web.assets_frontend': [
-            ('replace', 'web/static/src/core/l10n/utils/normalize.js',
-             'translit_search/static/src/core/normalize.js'),
+            ('replace', 'web/static/src/core/utils/strings.js',
+             'translit_search/static/src/core/strings.js'),
         ],
         'project.webclient': [
-            ('replace', 'web/static/src/core/l10n/utils/normalize.js',
-             'translit_search/static/src/core/normalize.js'),
+            ('replace', 'web/static/src/core/utils/strings.js',
+             'translit_search/static/src/core/strings.js'),
         ],
         'mrp_subcontracting.webclient': [
-            ('replace', 'web/static/src/core/l10n/utils/normalize.js',
-             'translit_search/static/src/core/normalize.js'),
+            ('replace', 'web/static/src/core/utils/strings.js',
+             'translit_search/static/src/core/strings.js'),
         ],
         'spreadsheet.public_spreadsheet': [
-            ('replace', 'web/static/src/core/l10n/utils/normalize.js',
-             'translit_search/static/src/core/normalize.js'),
+            ('replace', 'web/static/src/core/utils/strings.js',
+             'translit_search/static/src/core/strings.js'),
         ],
         'website_slides.slide_embed_assets': [
-            ('replace', 'web/static/src/core/l10n/utils/normalize.js',
-             'translit_search/static/src/core/normalize.js'),
+            ('replace', 'web/static/src/core/utils/strings.js',
+             'translit_search/static/src/core/strings.js'),
         ],
     },
     'post_load': 'post_load',

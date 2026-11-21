@@ -14,7 +14,7 @@
       in any field of any model, with no setup.
     </p>
     <div>
-      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 19</span>
+      <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 18</span>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">EN &#x21C4; RU keyboard</span>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">All models</span>
       <span class="d-inline-block" style="background-color:#8a6581;color:#ffffff;padding:6px 12px;margin:4px;border-radius:20px;font-size:13px;">Point of Sale</span>
@@ -95,15 +95,15 @@
 
   <h3 style="font-size:20px;margin:0 0 6px;">Latin search, Cyrillic records</h3>
   <p style="margin:0 0 12px;color:#4b5563;">&laquo;jamshid&raquo; in the Customers search bar finds &laquo;Jamshid Kholmatov LLC&raquo; and &laquo;&#x416;&#x430;&#x43C;&#x448;&#x438;&#x434; &#x425;&#x43E;&#x43B;&#x43C;&#x430;&#x442;&#x43E;&#x432;&raquo;.</p>
-  <img class="img-fluid" src="screenshot_1_search_bar.png" alt="Latin search finding Cyrillic customers" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+  <img class="img-fluid" src="screenshots/01-contacts.png" alt="Latin search finding Cyrillic customers" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
 
   <h3 style="font-size:20px;margin:0 0 6px;">Extended Cyrillic letters</h3>
   <p style="margin:0 0 12px;color:#4b5563;">&laquo;qozon&raquo; finds &laquo;Qozon 10l&raquo; and &laquo;&#x49A;&#x43E;&#x437;&#x43E;&#x43D; 6&#x43B;&raquo;.</p>
-  <img class="img-fluid" src="screenshot_2_products.png" alt="Latin search finding Cyrillic products" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+  <img class="img-fluid" src="screenshots/02-products.png" alt="Latin search finding Cyrillic products" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
 
   <h3 style="font-size:20px;margin:0 0 6px;">Drop-down fields</h3>
-  <p style="margin:0 0 12px;color:#4b5563;">&laquo;&#x442;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442;&raquo; typed in a many2one field suggests &laquo;Tashkent Trade House&raquo; and &laquo;&#x41E;&#x41E;&#x41E; &#x422;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442; &#x421;&#x430;&#x432;&#x434;&#x43E;&raquo;, with the match highlighted in both.</p>
-  <img class="img-fluid" src="screenshot_3_dropdown.png" alt="Cyrillic input in a drop-down field finding Latin and Cyrillic companies" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
+  <p style="margin:0 0 12px;color:#4b5563;">&laquo;&#x442;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442;&raquo; typed in a many2one field suggests &laquo;Tashkent Trade House&raquo; and &laquo;&#x41E;&#x41E;&#x41E; &#x422;&#x430;&#x448;&#x43A;&#x435;&#x43D;&#x442; &#x421;&#x430;&#x432;&#x434;&#x43E;&raquo;.</p>
+  <img class="img-fluid" src="screenshots/03-dropdown.png" alt="Cyrillic input in a drop-down field finding Latin and Cyrillic companies" style="width:100%;max-width:1416px;display:block;margin-left:auto;margin-right:auto;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:32px;"/>
 
   <!-- MAPPING -->
   <h2 class="text-center" style="font-size:28px;margin:16px 0 24px;color:#714B67;">Spellings treated as the same</h2>
@@ -125,7 +125,7 @@
   <h2 class="text-center" style="font-size:28px;margin:32px 0 24px;color:#714B67;">Technical specification</h2>
   <div class="table-responsive">
     <table class="table" style="width:100%;border-collapse:collapse;font-size:15px;">
-      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;width:30%;">Odoo version</td><td style="padding:10px;">19.0 (Community &amp; Enterprise)</td></tr>
+      <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;width:30%;">Odoo version</td><td style="padding:10px;">18.0 (Community &amp; Enterprise)</td></tr>
       <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Depends</td><td style="padding:10px;">base, web</td></tr>
       <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:10px;font-weight:600;">Server side</td><td style="padding:10px;">Every case-insensitive search (<code>ilike</code>, <code>=ilike</code>, <code>not ilike</code>) through the PostgreSQL function <code>translit_fold</code></td></tr>
       <tr style="border-bottom:1px solid #e5e7eb;background-color:#f9fafb;"><td style="padding:10px;font-weight:600;">Browser side</td><td style="padding:10px;">Web client, Point of Sale and website searches through the same fold</td></tr>

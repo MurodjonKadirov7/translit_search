@@ -23,9 +23,9 @@ class TestTranslitSearch(TransactionCase):
             self.assertEqual(self.env.cr.fetchone()[0], fold(sample), sample)
 
     def test_js_tables_match_python(self):
-        """static/src/core/normalize.js folds client-side searches with its own
+        """static/src/core/strings.js folds client-side searches with its own
         copy of the tables; both copies must stay identical."""
-        with file_open('translit_search/static/src/core/normalize.js') as f:
+        with file_open('translit_search/static/src/core/strings.js') as f:
             js = f.read()
 
         def pairs(name):

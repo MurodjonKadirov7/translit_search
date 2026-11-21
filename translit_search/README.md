@@ -1,12 +1,18 @@
 # Cyrillic Latin Search | Transliteration
 
-Odoo 19. Depends on `base` and `web` only.
+Odoo 18. Depends on `base` and `web` only.
 
 Every case-insensitive text search (`ilike`) in the system — search bar,
 many2one drop-downs, filters, product lines on sale/purchase orders, any
 model, any Char/Text/Html field, translated fields included — matches
 Cyrillic and Latin spellings alike: `jidkiy`, `zhidkiy` and `жидкий` are
 the same search; so are `xleb` / `khleb` / `хлеб`, `g'isht` / `ғишт`.
+
+## Branches
+
+- `18.0` - Odoo 18 module
+- `19.0` - Odoo 19 module
+- `20.0` - Odoo 20 module
 
 ## How
 
@@ -24,11 +30,12 @@ uninstalling drops the SQL function.
 ## Client-side searches
 
 Searches the web client runs in the browser (command palette, app and menu
-search, settings search, Point of Sale products and customers, Discuss,
-website...) all go through `@web/core/l10n/utils/normalize`. The manifest
-swaps that file, with `replace` asset directives, for
-`static/src/core/normalize.js`, which applies the same fold before the usual
-unaccent/case folding. A test checks its tables match the Python ones.
+search, settings search, Point of Sale products and customers, Discuss...) all compare
+strings through `unaccent` of `@web/core/utils/strings` in Odoo 18. The
+manifest swaps that file, with `replace` asset directives, for
+`static/src/core/strings.js`: core's file with `unaccent` applying the same
+fold first on case-insensitive calls. A test checks its tables match the
+Python ones.
 
 ## Notes
 

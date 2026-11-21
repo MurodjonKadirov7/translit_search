@@ -159,7 +159,8 @@ def post_load():
     before or after this module was imported, and the fold only applies in
     databases where the module is installed.
     """
-    from odoo.orm.registry import Registry  # noqa: PLC0415
+    # 18.0: odoo/modules/registry.py:74 (odoo.orm.registry from 19.0)
+    from odoo.modules.registry import Registry  # noqa: PLC0415
 
     if getattr(Registry, '_translit_fold_patched', False):
         return
