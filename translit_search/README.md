@@ -1,12 +1,18 @@
 # Cyrillic Latin Search | Transliteration
 
-Odoo 19. Depends on `base` and `web` only.
+Odoo 20. Depends on `base` and `web` only.
 
 Every case-insensitive text search (`ilike`) in the system — search bar,
 many2one drop-downs, filters, product lines on sale/purchase orders, any
 model, any Char/Text/Html field, translated fields included — matches
 Cyrillic and Latin spellings alike: `jidkiy`, `zhidkiy` and `жидкий` are
 the same search; so are `xleb` / `khleb` / `хлеб`, `g'isht` / `ғишт`.
+
+## Branches
+
+- `18.0` - Odoo 18 module
+- `19.0` - Odoo 19 module
+- `20.0` - Odoo 20 module
 
 ## How
 

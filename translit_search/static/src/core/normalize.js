@@ -1,5 +1,13 @@
 /** @odoo-module alias=@web/core/l10n/utils/normalize default=false */
 
+/*
+ * License: this file contains code copied from Odoo (web/static/src/core/l10n/utils/normalize.js),
+ * Copyright (c) Odoo S.A., licensed under the GNU LGPL v3
+ * (https://www.gnu.org/licenses/lgpl-3.0.html). The copied parts stay under
+ * the LGPL v3; the transliteration code added by todoo.uz is licensed under
+ * OPL-1 like the rest of this module.
+ */
+
 /**
  * Drop-in replacement of web/static/src/core/l10n/utils/normalize.js (swapped
  * in by the "replace" asset directives of the manifest), so every client-side
@@ -9,7 +17,7 @@
  * `ilike` does.
  *
  * The fold is the same as `fold()` in models/translit_fold.py, in the same
- * order (fold first, then unaccent: unaccent would strip the breve/diaeresis of
+ * order (fold first, then core's folding: it would strip the breve/diaeresis of
  * ё/й/ў before the fold sees them). Keep both tables in sync.
  *
  * @typedef {{
@@ -111,7 +119,7 @@ function foldUnits(codepoints) {
         // the marks only belong to the match when they change the letter's fold
         // (ё, й, ў); otherwise the range stays on the base letter, as in core
         const end =
-            last > index + 1 && unaccent(chars.join("")) !== unaccent(translit(codepoints[index]).join(""))
+            last > index + 1 && baseNormalize(chars.join("")) !== baseNormalize(translit(codepoints[index]).join(""))
                 ? last
                 : index + 1;
         for (const out of chars.join("")) {
@@ -122,7 +130,7 @@ function foldUnits(codepoints) {
     units = applyLatinRules(units);
     const result = [];
     for (const unit of units) {
-        for (const char of casefold(unaccent(expandLigatures(unit.text)))) {
+        for (const char of baseNormalize(unit.text)) {
             result.push({ text: char, start: unit.start, end: unit.end });
         }
     }
@@ -143,7 +151,10 @@ function foldUnits(codepoints) {
  * @returns {string}
  */
 export function normalize(str) {
-    // lower() as in the Python fold: casefold() would turn U+0345 into "ι" before unaccent
+    if (!str) {
+        return "";
+    }
+    // lower() as in the Python fold, before core's folding below
     let s = str.normalize("NFKC").toLowerCase();
     for (const [from, to] of CYRILLIC_MULTI) {
         s = s.replaceAll(from, to);
@@ -153,7 +164,7 @@ export function normalize(str) {
         s = s.replaceAll(from, to);
     }
     s = Array.from(s, (char) => LATIN_SINGLE.get(char) ?? char).join("");
-    return casefold(unaccent(expandLigatures(s)));
+    return baseNormalize(s);
 }
 
 /**
@@ -214,41 +225,42 @@ export function normalizedMatches(src, substr) {
     return matches;
 }
 
-// Unchanged from web/static/src/core/l10n/utils/normalize.js below.
+// Core's normalize() of 20.0, unchanged (web/static/src/core/l10n/utils/normalize.js:23-78),
+// renamed baseNormalize: applied after the Cyrillic/Latin fold.
 
-const DECOMPOSITION_BY_LIGATURE = new Map([
-    ["Æ", "Ae"],
-    ["æ", "ae"],
-    ["Œ", "Oe"],
-    ["œ", "oe"],
-    ["Ĳ", "IJ"],
-    ["ĳ", "ij"],
-]);
+const CUSTOM_FOLDINGS = {
+    ß: "ss",
+    æ: "ae",
+    œ: "oe",
+    ø: "o",
+    ħ: "h",
+    đ: "d",
+    ð: "d",
+    ł: "l",
+    ŋ: "n",
+    ŧ: "t",
+    þ: "th",
+    "·": "",
+    ŀ: "l",
+    ı: "i",
+};
 
-function expandLigatures(str) {
-    return Array.from(str, (char) => DECOMPOSITION_BY_LIGATURE.get(char) ?? char).join("");
-}
+const FOLDING_REGEX = new RegExp(`[${Object.keys(CUSTOM_FOLDINGS).join("")}]`, "gu");
 
-const DIACRITIC_LIKES = new Map([
-    ["Ø", "O"],
-    ["ø", "o"],
-    ["Ł", "L"],
-    ["ł", "l"],
-    ["Ð", "D"],
-    ["ð", "d"],
-    ["Ħ", "H"],
-    ["ħ", "h"],
-    ["Ŧ", "T"],
-    ["ŧ", "t"],
-]);
+const STRIP_REGEX = /[\u0300-\u036f\p{Cf}]/gu;
 
-function unaccent(str) {
-    return Array.from(
-        str.normalize("NFD").replace(/\p{Nonspacing_Mark}/gu, ""),
-        (char) => DIACRITIC_LIKES.get(char) ?? char
-    ).join("");
-}
+const ASCII_SAFE_REGEX = /^[\x20-\x7E]*$/;
 
-function casefold(str) {
-    return str.toLowerCase().toUpperCase().toLowerCase();
+function baseNormalize(str) {
+    if (!str) {
+        return "";
+    }
+    if (ASCII_SAFE_REGEX.test(str)) {
+        return str.toLowerCase();
+    }
+    return str
+        .normalize("NFKD")
+        .replace(STRIP_REGEX, "")
+        .toLowerCase()
+        .replace(FOLDING_REGEX, (m) => CUSTOM_FOLDINGS[m]);
 }
