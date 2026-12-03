@@ -1,7 +1,7 @@
-# Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
+# Copyright todoo.uz. License LGPL-3 (GNU Lesser General Public License v3).
 {
     'name': 'Cyrillic Latin Search | Transliteration',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Extra Tools',
     'summary': 'Russian keyboard layout search: type in Latin, find Cyrillic '
                'records and vice versa (translit): "xleb" finds "хлеб"',
@@ -24,9 +24,7 @@ rebuilt on install so indexed searches stay fast.
     'author': 'todoo.uz',
     'website': 'https://todoo.uz',
     'support': 'info@todoo.uz',
-    'license': 'OPL-1',
-    'price': 5.00,
-    'currency': 'USD',
+    'license': 'LGPL-3',
     'images': ['static/description/banner.png'],
     # web: its assets must be loaded before ours for the 'replace' below.
     'depends': ['base', 'web'],
